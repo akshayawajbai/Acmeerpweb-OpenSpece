@@ -1,0 +1,68 @@
+ SQLCommand.LedgerGroup.Add:
+                    {
+                        // 17/02/2026, added DISPLAY_LEDGER_GROUP for second-level language (e.g. French)
+                        query = "INSERT INTO MASTER_LEDGER_GROUP ( " +
+                                   "GROUP_CODE, " +
+                                   "LEDGER_GROUP, " +
+                                   "DISPLAY_LEDGER_GROUP, " +
+                                   "PARENT_GROUP_ID, " +
+                                   "NATURE_ID, " +
+                                   "MAIN_GROUP_ID,IMAGE_ID,SORT_ORDER ) VALUES " +
+                                   "(?GROUP_CODE, " +
+                                   "?LEDGER_GROUP, " +
+                                   "?DISPLAY_LEDGER_GROUP, " +
+                                   "?PARENT_GROUP_ID, " +
+                                   "?NATURE_ID, " +
+                                   "?MAIN_GROUP_ID,?IMAGE_ID,?SORT_ORDER )";
+                        break;
+                    }
+
+SQLCommand.LedgerGroup.Update:
+                    {
+                        // 17/02/2026, added DISPLAY_LEDGER_GROUP for second-level language (e.g. French)
+                        query = "UPDATE MASTER_LEDGER_GROUP SET " +
+                                        "GROUP_ID = ?GROUP_ID, " +
+                                        "GROUP_CODE =?GROUP_CODE, " +
+                                        "LEDGER_GROUP =?LEDGER_GROUP, " +
+                                        "DISPLAY_LEDGER_GROUP =?DISPLAY_LEDGER_GROUP, " +
+                                        "PARENT_GROUP_ID=?PARENT_GROUP_ID, " +
+                                        "NATURE_ID=?NATURE_ID, " +
+                                        "MAIN_GROUP_ID=?MAIN_GROUP_ID,IMAGE_ID=?IMAGE_ID " +
+                                        " WHERE GROUP_ID=?GROUP_ID";
+                        break;
+                    }
+
+SQLCommand.LedgerGroup.Delete:
+                    {
+                        query = "DELETE FROM MASTER_LEDGER_GROUP WHERE GROUP_ID=?GROUP_ID ";
+                        break;
+                    }
+
+SQLCommand.LedgerGroup.Fetch:
+                    {
+                        query = "SELECT " +
+                                   "GROUP_ID, " +
+                                   "GROUP_CODE, " +
+                                   "LEDGER_GROUP, " +
+                                   "PARENT_GROUP_ID, " +
+                                   "NATURE_ID, " +
+                                   "MAIN_GROUP_ID, " +
+                                   "IMAGE_ID " +
+                               "FROM " +
+                                   "MASTER_LEDGER_GROUP" +
+                                   " WHERE GROUP_ID=?GROUP_ID ";
+                        break;
+                    }
+
+SQLCommand.LedgerGroup.FetchAll:
+                    {
+                        query = "SELECT " +
+                                    "GROUP_ID , " +
+                                    //"LEDGER_GROUP AS 'Ledger Group' , " +
+                                   //bharath 18/02/2026 language update
+                                    "IFNULL(CASE WHEN ?DISPLAY_INPUT_LAN = 1 THEN DISPLAY_LEDGER_GROUP ELSE LEDGER_GROUP END, LEDGER_GROUP) AS 'Ledger Group' , " +
+                                    "PARENT_GROUP_ID,IMAGE_ID " +
+                                "FROM " +
+                                    "MASTER_LEDGER_GROUP ";
+                        break;
+                    }

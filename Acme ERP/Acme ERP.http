@@ -1,0 +1,6 @@
+@Acme_ERP_HostAddress = http://localhost:5048
+
+GET {{Acme_ERP_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
